@@ -1,0 +1,62 @@
+=== BENI PC-ÉPÍTŐ KALANDJA — SPRITE ÉS TÉRKÉP PUSKA ===
+
+Minden megrajzolt képet ebbe a `sprites` mappába másolj be PNG formátumban!
+Amelyik képet még nem rajzoltad meg, ahhoz a játék automatikusan színes helyettesítőt rajzol,
+szóval bármikor tesztelheted a játékot menet közben is.
+
+1) TÉRKÉPEK (nem kell átlátszó háttér!):
+   - map_szoba.png        -> 384 x 288 px (12 x 9 kocka, 1 kocka = 32x32 px)
+   - map_kint.png         -> 960 x 640 px (30 x 20 kocka, 1 kocka = 32x32 px)
+
+   TIPP: Miután beraktad a saját map_szoba.png és map_kint.png képeidet:
+   Indítsd el az index.html-t -> nyomd meg az 'E' gombot -> rajzold rá a piros falakat,
+   tedd le az ajtót, PC-asztalt és a 6 bosst a saját rajzodra -> kattints a
+   "map_data.js mentése" gombra -> cseréld le a régi map_data.js-t az újra!
+
+2) TÉRKÉPES KARAKTEREK (32 x 32 px, átlátszó háttérrel):
+   - ow_beni_le.png       (Beni szemből)
+   - ow_beni_fel.png      (Beni hátulról)
+   - ow_beni_bal.png      (Beni balra néz)
+   - ow_beni_jobb.png     (opcionális — ha nincs, automatikusan tükrözi a balt!)
+   - ow_bruinsma.png      (Bruinsma tanárúr - RAM)
+   - ow_ranger.png        (Ranger - CPU)
+   - ow_ranger_feher.png  (Ranger legyőzve, kifehéredve - opcionális)
+   - ow_strasszanna.png   (Strasszanna - Gépház)
+   - ow_kontroller.png    (Driftelő kontroller - Alaplap)
+   - ow_csoport_no.png    (Egy csoport nő - SSD)
+   - ow_gonosz_beni.png   (Gonosz Beni - Videókártya, főboss)
+
+3) HARCI KARAKTEREK (96 x 96 px, részletesebb pixelart, átlátszó háttérrel):
+   Barátok (bal alul állnak, nézzenek jobbra):
+   - battle_alex.png
+   - battle_gordon.png
+   - battle_ivan.png
+   - battle_balint.png
+   - battle_balint_csaj.png   (opcionális extra healer az 50/50 specialhoz!)
+   - battle_orsi.png
+   - battle_adi.png
+
+   Bossok (jobb felül állnak, nézzenek balra):
+   - battle_bruinsma.png
+   - battle_ranger.png
+   - battle_ranger_feher.png  (Ranger kifehéredve!)
+   - battle_strasszanna.png
+   - battle_kontroller.png
+   - battle_csoport_no.png
+   - battle_gonosz_beni.png
+
+4) JELENETEK / CUTSCENE KÉPEK (320 x 180 px, 16:9 arány, nem kell átlátszó háttér):
+   - cs_title.png         (főmenü - opcionális)
+   - cs_epites.png        (Beni összerakja a PC-t)
+   - cs_robbanas.png      (A PC felrobban)
+   - cs_pendrive.png      (A megmaradt pendrive a romok közt)
+
+5) ÁTLÁTSZÓ HÁTTÉR TIPP PAINTHEZ:
+   - Windows 11 Paintben: használd a Rétegek (Layers) gombot vagy a "Háttér eltávolítása" gombot, és mentsd PNG-be!
+   - Régebbi Paintben: fess neon-magenta (#FF00FF) hátteret a karakter mögé, mentsd PNG-be,
+     majd nyisd meg a `magenta_torlo.html` fájlt, dobd be a képeket és töltsd le az átlátszó PNG-t!
+
+6) UTOLSÓ LÉPÉS MIELŐTT ODAADOD BENINEK:
+   - A `dialogues.js` elején írd át a `STEAM_GAME_NAME` sort a megvett Steam játék nevére!
+   - A `map_data.js` elején állítsd át az `"EDITOR_ENABLED": true` sort `"EDITOR_ENABLED": false`-ra,
+     hogy Beni véletlenül se tudja megnyitni a pályaszerkesztőt az E gombbal!

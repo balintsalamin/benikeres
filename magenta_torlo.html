@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <title>Paint Háttér Átlátszóító (Magenta / Fehér törlő)</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .box {
+      background: #1e293b;
+      border: 2px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .checker {
+      background-image: linear-gradient(45deg, #334155 25%, transparent 25%),
+        linear-gradient(-45deg, #334155 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #334155 75%),
+        linear-gradient(-45deg, transparent 75%, #334155 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      padding: 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    canvas { image-rendering: pixelated; max-width: 110px; max-height: 110px; }
+    button, select {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 4px;
+    }
+    select { background: #334155; }
+  </style>
+</head>
+<body>
+  <h1>🎨 Paint Háttér Átlátszóító</h1>
+  <p>Ha sima Paintben rajzolsz és nem átlátszó a háttér, válaszd ki itt a <b>.png</b> képeidet! Ez a kis offline eszköz eltünteti a háttérszínt és visszaadja a tiszta, átlátszó PNG-t a <code>sprites/</code> mappába.</p>
+
+  <div class="box">
+    <div style="margin-bottom: 12px;">
+      <label><b>Milyen háttérszínt töröljön?</b></label>
+      <select id="bgMode">
+        <option value="magenta">Neon Magenta (#FF00FF — ajánlott!)</option>
+        <option value="white">Tiszta Fehér (#FFFFFF)</option>
+        <option value="corner">A kép bal felső sarkának színe</option>
+      </select>
+    </div>
+    <input type="file" id="fileInput" accept="image/png,image/bmp" multiple />
+  </div>
+
+  <div class="preview-grid" id="grid"></div>
+
+  <script>
+    const input = document.getElementById("fileInput");
+    const grid = document.getElementById("grid");
+    const bgMode = document.getElementById("bgMode");
+
+    input.addEventListener("change", () => {
+      grid.innerHTML = "";
+      Array.from(input.files).forEach(processFile);
+    });
+
+    function processFile(file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = img.width;
+          c.height = img.height;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const imgData = ctx.getImageData(0, 0, c.width, c.height);
+          const d = imgData.data;
+
+          let tr = 255, tg = 0, tb = 255;
+          if (bgMode.value === "white") { tr = 255; tg = 255; tb = 255; }
+          else if (bgMode.value === "corner") { tr = d[0]; tg = d[1]; tb = d[2]; }
+
+          for (let i = 0; i < d.length; i += 4) {
+            if (Math.abs(d[i] - tr) <= 12 && Math.abs(d[i+1] - tg) <= 12 && Math.abs(d[i+2] - tb) <= 12) {
+              d[i+3] = 0;
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+
+          const card = document.createElement("div");
+          card.className = "card";
+          const wrap = document.createElement("div");
+          wrap.className = "checker";
+          wrap.appendChild(c);
+          card.appendChild(wrap);
+
+          const name = document.createElement("div");
+          name.style.fontSize = "12px";
+          name.style.margin = "6px 0";
+          name.textContent = file.name;
+          card.appendChild(name);
+
+          const btn = document.createElement("button");
+          btn.textContent = "Letöltés (PNG)";
+          btn.onclick = () => {
+            const a = document.createElement("a");
+            a.href = c.toDataURL("image/png");
+            a.download = file.name.replace(/\.[^.]+$/, "") + ".png";
+            a.click();
+          };
+          card.appendChild(btn);
+          grid.appendChild(card);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
