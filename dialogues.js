@@ -4,33 +4,33 @@
 // =========================================================
 
 const GAME_TEXT = {
-  TITLE: "BENI PC-ÉPÍTŐ KALANDJA",
-  SUBTITLE: "Karácsonyi Kiadás",
-  STEAM_GAME_NAME: "[IDE ÍRD A STEAM JÁTÉK NEVÉT!]", // <-- Ezt írd át a megvett játék nevére!
-  CHRISTMAS_MESSAGE: "Boldog Karácsonyt, Beni! A pendrive-on (és a Steamen) ott vár a játék!",
+  TITLE: "BENI A PC NYOMÁBAN",
+  SUBTITLE: "Boldog karácsonyt",
+  STEAM_GAME_NAME: "SPORE", // <-- Ezt írd át a megvett játék nevére!
+  CHRISTMAS_MESSAGE: "A kurva anyád Beni!",
 
   // -------------------------------------------------------
   // 1. INTRO (Beni szobája)
   // -------------------------------------------------------
   INTRO: [
     "Beni: *ásít* Fúú... végre felkeltem.",
-    "Beni: Na jó, elegem van ebből a régi gépből. Ma összerakok egy brutális új PC-t!",
-    "Beni: Csak sajnos az összes alkatrészt eldugták kint a városban... ráadásul őrzik is őket.",
-    "Beni: Szerencsére a telefonomban benne van az összes haverom száma! Ha baj van, csak felhívom őket.",
-    "(Irányítás: WASD / Nyilak = Séta | SPACE / ENTER = Interakció | T = Telefon)"
+    "Beni: Ni**er!",
+    "Beni: Akarok egy pc-t, mert nem fut el semmi a szar laptopomon",
+    "Beni: Szerencsére van egy csomó barátom!",
+    "(Irányítás: WASD = Séta | SPACE = Interakció | T = Telefon)"
   ],
 
   BED_INTERACT: [
-    "Beni: Az ágyam. Kicsit pihentem, a haverok is feltöltődtek a telefonban! (Mindenki HP-ja maxon!)"
+    "Beni: Az ágyam. Most jól kivertem! (Mindenki HP-ja maxon!)"
   ],
 
   DESK_NOT_READY: (collected, total) => [
-    `Beni: Itt fog állni az új atomerőművem! De még csak ${collected}/${total} alkatrészem van meg.`,
-    "Beni: Előbb meg kell szereznem az összeset kint!"
+    `Beni: Itt fogom összerakni a gépet, de még csak ${collected}/${total} alkatrészem van meg.`,
+    "Beni: Ni**er!"
   ],
 
   ALL_PARTS_REMINDER: [
-    "Beni: MEGVAN MIND A 6 ALKATRÉSZ! Irány vissza a szobámba a PC-asztalhoz, építsük össze a gépet!"
+    "Beni: MEGVAN MIND A 6 ALKATRÉSZ! Végre kiverhetem megint! Ja és összerakhatom a gépet."
   ],
 
   // -------------------------------------------------------
@@ -45,13 +45,13 @@ const GAME_TEXT = {
       sprite: "battle_alex.png",
       maxHp: 110,
       atk: 16,
-      callIn: "Alex: Csá Beni! Mi a helyzet? Na várj, ezt most szétspamelem!",
-      basicName: "Van ez a horror film",
-      basicDesc: "2–4 gyors ütés egymás után (Spam!)",
+      callIn: "Alex: Szia Beni, okke Beni",
+      basicName: "Van ez a horror film, nézzük már meg, eskü jó! (Nem az)",
+      basicDesc: "2–4 gyors ütés egymás után (Spam)",
       basicLine: "Alex elkezdett áradozni egy horrorfilmről — megállíthatatlan spam!",
-      specialName: "Szerver némítás",
-      specialDesc: "Elnémítja az ellenfelet (1 kör bénítás + sebzés)",
-      specialLine: "Alex rányomta a SZERVER NÉMÍTÁST! Az ellenfél meg sem tud szólalni!",
+      specialName: "Csúszdáztatás",
+      specialDesc: "Megcsúszdáztatja az ellenfelet (1 kör bénítás + sebzés)",
+      specialLine: "Alex MEGCSÚSZDÁZTATTA az ellenfelet! besz1 - besz2 - besz1 - ...",
       faintLine: "Alex elnémította saját magát és kilépett a hívásból..."
     },
     gordon: {
@@ -62,7 +62,7 @@ const GAME_TEXT = {
       sprite: "battle_gordon.png",
       maxHp: 115,
       atk: 18,
-      callIn: "Gordon: Szia Beni! Nyugi, itt vagyok, intézem a Steam Family-t!",
+      callIn: "Gordon: BENI MONDTAM MÁR, HOGY NEM JÖVÖK FIFA!",
       basicName: "Kiteszlek a Steam Familyből",
       basicDesc: "Érzelmi sebzés + csökkenti az ellenfél támadását",
       basicLine: "Gordon: 'Kiteszlek a Steam Familyből!' — BRUTÁLIS érzelmi sebzés!",
@@ -79,13 +79,13 @@ const GAME_TEXT = {
       sprite: "battle_ivan.png",
       maxHp: 110,
       atk: 24,
-      callIn: "Iván: Na mi van, gitár a kézben, jöhet a zúzás!",
+      callIn: "Iván: Hallod írtam egy számot, hogy...",
       basicName: "Erről írok egy számot",
       basicDesc: "Nagyon erős nehéz támadás",
-      basicLine: "Iván: 'Erről írok egy számot!' — Kemény rifffel sújtott le!",
+      basicLine: "Iván: 'Erről írok egy számot!' — Kemény riffel sújtott le!",
       specialName: "Nagyon menő gitárszóló",
       specialDesc: "Hatalmas sebzés + felerősíti a következő ütését",
-      specialLine: "Iván eltolt egy NAGYON MENŐ GITÁRSZÓLÓT! Mindenki csak néz!",
+      specialLine: "Iván eljátszotta a Riptide-ot! Az ellenfél meg sem tud szólalni.",
       faintLine: "Ivánnak elszakadt a húrja, most hangolnia kell..."
     },
     balint: {
@@ -97,7 +97,7 @@ const GAME_TEXT = {
       extraSprite: "battle_balint_csaj.png",
       maxHp: 115,
       atk: 20,
-      callIn: "Bálint: Jóóó, hát ez nagyon vicces lesz, nézd mit csinálok!",
+      callIn: "Bálint: Szia Beni",
       basicName: "Jooo ez nagyon vicces lenne megcsinalni",
       basicDesc: "Teljesen random sebzés (óriási crit vagy vicces flop)",
       basicLine: "Bálint: 'Jooo ez nagyon vicces lenne megcsinalni!'",
@@ -111,13 +111,13 @@ const GAME_TEXT = {
     },
     orsi: {
       name: "Orsi",
-      role: "Confuser / Mimic",
+      role: "Confuser",
       specialtyPart: "Alaplap",
       color: "#ec4899",
       sprite: "battle_orsi.png",
       maxHp: 105,
       atk: 17,
-      callIn: "Orsi: Szia Beni! Nyugi, teljesen összezavarom ezt a figurát!",
+      callIn: "Orsi: Szia Beniiiiiiiiiiiii!",
       basicName: "Uuu ne nézzétek meg a diákomat",
       basicDesc: "Megzavarja az ellenfelet (lehet, hogy magát üti meg!)",
       basicLine: "Orsi: 'Uuu ne nézzétek meg a diákomat!' — Az ellenfél teljesen összezavarodott!",
@@ -134,7 +134,7 @@ const GAME_TEXT = {
       sprite: "battle_adi.png",
       maxHp: 105,
       atk: 22,
-      callIn: "Ádi: *katt* Oké, egy gyors kör Valorant között megoldom.",
+      callIn: "Ádi: Szia Beni jössz SOT?",
       basicName: "Pro Valorant player",
       basicDesc: "Pontos, megbízható sebzés headshot crit eséllyel",
       basicLine: "Ádi előkapta a Vandalt — tiszta Pro Valorant player lövés!",
