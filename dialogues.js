@@ -140,7 +140,7 @@ const GAME_TEXT = {
       basicLine: "Ádi előkapta a Vandalt — tiszta Pro Valorant player lövés!",
       specialName: "*bent van a hívásban lesüketítve órákon keresztül*",
       specialDesc: "Stealth: kikerüli a következő ütést + lopakodó nagy sebzés!",
-      specialLine: "Ádi órák óta lesüketítve van a hívásban... majd megszólalt a tökéletes comms-jaival,
+      specialLine: "Ádi órák óta lesüketítve van a hívásban... majd megszólalt a tökéletes comms-jaival",
       faintLine: "Ádi teljesen AFK lett a hívásban..."
     }
   },
