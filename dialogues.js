@@ -218,7 +218,7 @@ const GAME_TEXT = {
       maxHp: 125,
       atk: 15,
       preBattle: [
-        "Strasszanna: Haha, alter geci vagyok. Nem adom ezt a Gépházat"
+        "Strasszanna: Haha, alter geci vagyok. Nem adom ezt a Gépházat",
         "Strasszanna: Ezután beleteszlek az új Storym-ba"
       ],
       beniHint: "Beni: Hmm... Tűzt tűz ellen... Kell a Bálint",
