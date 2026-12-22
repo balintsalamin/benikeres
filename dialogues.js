@@ -25,7 +25,7 @@ const GAME_TEXT = {
   ],
 
   DESK_NOT_READY: (collected, total) => [
-    "Beni: Itt fogom összerakni a gépet Gordonnal és Bálinttal, mert akkor én majd a faszomat fogom verni, de csak ${collected}/${total} alkatrészem van meg.",
+    'Beni: Itt fogom összerakni a gépet Gordonnal és Bálinttal, mert akkor én majd a faszomat fogom verni, de csak ${collected}/${total} alkatrészem van meg.',
     "Beni: Ni**er!"
   ],
 
