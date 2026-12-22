@@ -25,7 +25,7 @@ const GAME_TEXT = {
   ],
 
   DESK_NOT_READY: (collected, total) => [
-    `Beni: Itt fogom összerakni a gépet Gordonnal és Bálinttal, mert akkor én majd a faszomat fogom verni, de csak ${collected}/${total} alkatrészem van meg.`,
+    "Beni: Itt fogom összerakni a gépet Gordonnal és Bálinttal, mert akkor én majd a faszomat fogom verni, de csak ${collected}/${total} alkatrészem van meg.",
     "Beni: Ni**er!"
   ],
 
@@ -192,8 +192,8 @@ const GAME_TEXT = {
       maxHp: 130,
       atk: 16,
       preBattle: [
-        "Ranger: Vau, Vau! ("Nem hagyhatom, hogy megszerezd azt a RAM-mot. Már így is eleget verted rám")",
-        "Ranger: Vau... ("Meg fogom hágni a hulládat ezután")"
+        "Ranger: Vau, Vau! (Nem hagyhatom, hogy megszerezd azt a RAM-mot. Már így is eleget verted rám)",
+        "Ranger: Vau... (Meg fogom hágni a hulládat ezután)"
       ],
       beniHint: "Beni: Iván lowkey nem verte még ki ma. Ő biztos tud segíteni",
       moves: [
@@ -218,8 +218,8 @@ const GAME_TEXT = {
       maxHp: 125,
       atk: 15,
       preBattle: [
-        "Strasszanna: "Haha, alter geci vagyok. Nem adom ezt a Gépházat"
-        "Strasszanna: "Ezután beleteszlek az új Storym-ba"
+        "Strasszanna: Haha, alter geci vagyok. Nem adom ezt a Gépházat"
+        "Strasszanna: Ezután beleteszlek az új Storym-ba"
       ],
       beniHint: "Beni: Hmm... Tűzt tűz ellen... Kell a Bálint",
       moves: [
