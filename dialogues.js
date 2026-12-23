@@ -4,7 +4,7 @@
 // =========================================================
 
 const GAME_TEXT = {
-  TITLE: "BENI A PC NYOMÁBAN és most lehet hogy nem veri ki",
+  TITLE: "BENI A PC NYOMÁBAN geci",
   SUBTITLE: "Boldog karácsonyt",
   STEAM_GAME_NAME: "SPORE (vagy vmi szar abban az arkategoriaban)", // <-- Ezt írd át a megvett játék nevére!
   CHRISTMAS_MESSAGE: "A kurva anyád Beni!",
