@@ -45,18 +45,15 @@ const MAP_DATA = {
         "11,7",
         "0,8",
         "1,8",
-        "2,8",
-        "3,8",
-        "4,8",
-        "7,8",
-        "8,8",
-        "9,8",
         "10,8",
         "11,8",
         "1,1",
         "2,1",
         "9,1",
-        "10,1"
+        "10,1",
+        "3,1",
+        "4,1",
+        "5,1"
       ],
       "doors": [
         {
@@ -68,6 +65,48 @@ const MAP_DATA = {
         },
         {
           "x": 6,
+          "y": 8,
+          "toMap": "kint",
+          "toX": 9,
+          "toY": 9
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "toMap": "kint",
+          "toX": 9,
+          "toY": 9
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "toMap": "kint",
+          "toX": 9,
+          "toY": 9
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "toMap": "kint",
+          "toX": 9,
+          "toY": 9
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "toMap": "kint",
+          "toX": 9,
+          "toY": 9
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "toMap": "kint",
+          "toX": 9,
+          "toY": 9
+        },
+        {
+          "x": 9,
           "y": 8,
           "toMap": "kint",
           "toX": 9,
@@ -96,6 +135,48 @@ const MAP_DATA = {
         {
           "x": 10,
           "y": 2,
+          "type": "desk",
+          "label": "PC-asztal"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "bed",
+          "label": "Ágy"
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "bed",
+          "label": "Ágy"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "type": "bed",
+          "label": "Ágy"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "bed",
+          "label": "Ágy"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "type": "bed",
+          "label": "Ágy"
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "type": "desk",
+          "label": "PC-asztal"
+        },
+        {
+          "x": 8,
+          "y": 1,
           "type": "desk",
           "label": "PC-asztal"
         }
